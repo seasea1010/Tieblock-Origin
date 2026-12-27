@@ -1,0 +1,32 @@
+! Title: seasea fork – YouTube強化（保険）
+! Expires: 1 days
+! Description: Thin insurance layer on top of the upstream uBO filter
+! lists (ublock-filters / ublock-quick-fixes, refreshed at most every
+! 4 hours in this fork). Most rules below intentionally duplicate
+! upstream cosmetic filters: if an upstream list is stale, broken or
+! temporarily missing a rule, the ad slots below still get hidden.
+! Deliberately NOT included:
+! - #player-ads hiding (conflicts with an exception in Quick fixes)
+! - copies of upstream anti-adblock scriptlets (they must stay in sync
+!   with upstream; a stale copy is worse than none)
+! - json-prune rules for www.youtube.com (suspected of breaking
+!   playback in the past; staying on the safe side)
+! Ads stitched into the video stream itself (SSAI/SSAP) cannot be
+! removed by any filter list, including this one.
+
+! Ad slots in feeds / search / watch sidebar
+youtube.com##ytd-ad-slot-renderer
+youtube.com##ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer)
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-companion-slot-renderer
+youtube.com##ytd-action-companion-ad-renderer
+youtube.com##ytd-banner-promo-renderer
+
+! Masthead ad on the home page
+youtube.com###masthead-ad
+
+! Ads in the Shorts feed
+youtube.com##ytd-reel-video-renderer:has(ytd-ad-slot-renderer)
