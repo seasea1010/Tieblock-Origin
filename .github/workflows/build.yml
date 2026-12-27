@@ -1,7 +1,7 @@
 name: Build Tieblock Origin
 on:
   push:
-    branches: [tieblock, main]
+    branches: [tieblock]
   workflow_dispatch:
 permissions:
   contents: read
