@@ -152,13 +152,16 @@ jobs:
           base64 -d /tmp/tieblock.b64 > /tmp/tieblock.patch
           echo "f3f76c90f7c45656308551abb844b8b4073b62b05d6953def944b05bb71eddfa  /tmp/tieblock.patch" | sha256sum -c -
           cd "$GITHUB_WORKSPACE/src"
-          git checkout -b tieblock
           git apply --whitespace=nowarn /tmp/tieblock.patch
-          # GITHUB_TOKEN cannot push workflow files; build.yml is added
-          # afterwards via the web UI (23 lines, see PUSH-MEMO.md).
-          rm -f .github/workflows/build.yml
+          # GITHUB_TOKEN cannot push workflow files, and upstream history
+          # contains .github/workflows/*, so the first run (51743162570)
+          # was rejected at push. Publish as a single orphan commit with
+          # no workflow files; build.yml is added afterwards via the
+          # OAuth contents API (workflow scope). Upstream base: eceb1ec.
+          rm -rf .github/workflows
+          git checkout --orphan tieblock
           git add -A
-          git commit -q -m "Tieblock Origin: Firefox port of seasea uBlock Origin fork"
+          git commit -q -m "Tieblock Origin: Firefox port of seasea uBlock Origin fork (based on gorhill/uBlock eceb1ec)"
           git log --oneline -2
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push -f origin tieblock
