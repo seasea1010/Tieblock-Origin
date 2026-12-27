@@ -1,0 +1,23 @@
+name: Build Tieblock Origin
+on:
+  push:
+    branches: [tieblock, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate
+        run: |
+          python3 tools/validate-tieblock.py
+          node tools/test-seasea-fork.mjs
+      - name: Build Firefox package
+        run: make firefox
+      - name: Upload XPI
+        uses: actions/upload-artifact@v4
+        with:
+          name: tieblock-origin-firefox
+          path: dist/build/*.xpi
