@@ -171,3 +171,23 @@ TieblockとTieShieldsパネルは同じ状態を読み書きする表示・実�
   カスタムリストURL等の秘匿情報はAPI応答に含めない（現行仕様維持）。
 - 例外・プリセット等のサイト別状態は本体ストアにのみ保存し、
   Sync対象にするかはSync設計側で決める（既定は同期しない）。
+
+## 7. 実装状況（2026-12-27）
+
+- ブートストラップ初回run 51743162570は失敗していた：上流履歴内の
+  `.github/workflows/*` のためGITHUB_TOKENのpushが拒否された。
+  orphan単一コミット＋workflowファイル除外に直して再実行し、
+  run 52086822432が成功、`tieblock`ブランチとXPI artifact
+  （tieblock-origin-firefox、約4.4MB）ができた。
+- 除外されていた `.github/workflows/build.yml` はOAuth contents API
+  （workflowスコープ）で `tieblock` ブランチへ追加済み。
+  pushでBuild Tieblock Origin（run 52086929964）が成功し、
+  XPI artifactを確認した。
+- TieFox本体への同梱は暫定配線：build-windows.yml／build-macos.ymlに
+  Tieblockを固定コミットからビルドして
+  `distribution/extensions/tieblock-origin@seasea1010.github.io.xpi`
+  へ置くステップを追加した（uBlock Origin同梱ステップは維持）。
+  ただし§5の本命（built-in system add-on＋TieFox署名ルート）は未実装で、
+  暫定XPIは未署名のためreleaseチャンネルでは自動インストールされず、
+  distribution配置は削除も可能。「消せないが無効化できる」は未達。
+- 実Firefox／実TieFoxでの起動・遮断・ポップアップ確認は未了。
